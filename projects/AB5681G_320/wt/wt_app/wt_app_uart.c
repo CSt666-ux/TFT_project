@@ -1165,6 +1165,32 @@ void deal_update_time_out(void)
 void wt_app_uart_scan(void)
 {
     wt_key_scan();
+
+
+  static u8 pwrkey_press_time = 0;
+    static bool pwrkey_was_pressed = false;
+    
+    if (IS_PWRKEY_PRESS()) {
+
+        printf("pwrkey press\n");
+        if (!pwrkey_was_pressed) {
+            pwrkey_was_pressed = true;
+            pwrkey_press_time = 0;
+        }
+
+    } else {
+        if (pwrkey_was_pressed) {
+            
+            printf("pwrkey key_change_pic\n");
+            key_flag = 1;
+
+                key_change_pic();  // 切换图
+            pwrkey_was_pressed = false;
+
+        }
+    }  
+
+
     hub_music_end_play();
     hub_ui_t.wt_singl_display();
     deal_update_time_out();

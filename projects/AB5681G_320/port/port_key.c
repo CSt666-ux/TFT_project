@@ -26,9 +26,9 @@ const adkey_tbl_t adkey_table[] = {
 ///最多支持5个按键。数组元数总数请保持不变。不需要的按键改为NO_KEY
 AT(.com_rodata.pwrkey.table)
 const adkey_tbl_t pwrkey_table[6] = {
-    {0x08, KEY_LEFT},               //LEFT          0R
-    {0x3A, KEY_RIGHT},              //RIGHT         12K
-    {0x7B, KEY_BACK},               //BACK          47K
+    {0x08, NO_KEY},               //LEFT          0R
+    {0x3A, NO_KEY},              //RIGHT         12K
+    {0x7B, NO_KEY},               //BACK          47K
     {0xFF, NO_KEY},
 };
 #endif // USER_PWRKEY

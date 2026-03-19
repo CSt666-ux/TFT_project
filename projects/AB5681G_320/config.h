@@ -256,7 +256,7 @@
 /*****************************************************************************
  * Module    : User按键配置 (可以同时选择多组按键)
  *****************************************************************************/
-#define USER_PWRKEY                     0           //PWRKEY的使用，0为不使用
+#define USER_PWRKEY                     1          //PWRKEY的使用，0为不使用
 #define USER_ADKEY                      0           //ADKEY的使用， 0为不使用
 #define USER_IOKEY                      0           //IOKEY的使用， 0为不使用
 
@@ -280,7 +280,7 @@
 
 #define USER_PWRON_KEY_SEL              0           //定义为开关机的PWRKEY按键编号, 范围: 0 ~ 2
 #define PWRON_PRESS_TIME                1500        //长按PWRKEY多长时间开机？
-#define PWROFF_PRESS_TIME               18          //长按PWRKEY多长时间关机 3: 1.5秒, 6: 2秒, 9: 2.5秒, 12: 3秒, 15: 3.5秒, 18: 4秒, 24: 5秒
+#define PWROFF_PRESS_TIME               255          //长按PWRKEY多长时间关机 3: 1.5秒, 6: 2秒, 9: 2.5秒, 12: 3秒, 15: 3.5秒, 18: 4秒, 24: 5秒
 
 #define ADKEY_CH                        ADCCH_PE7   //ADKEY的ADC通路选择
 #define IS_PWRKEY_PRESS()			    (0 == (RTCCON & BIT(19)))

@@ -105,7 +105,7 @@
 #endif
 
 #ifndef PWROFF_PRESS_TIME
-#define PWROFF_PRESS_TIME           3               //1:大约1秒    3: 1.5s,  6: 2s,  9: 2.5s, 12: 3s
+#define PWROFF_PRESS_TIME           12               //1:大约1秒    3: 1.5s,  6: 2s,  9: 2.5s, 12: 3s
 #endif // PWROFF_PRESS_TIME
 
 #ifndef PWRON_PRESS_TIME
