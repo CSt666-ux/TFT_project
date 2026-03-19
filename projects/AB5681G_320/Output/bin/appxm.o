@@ -1,0 +1,8 @@
+depend(0x01010200);
+setflash(1, 0x1000000, 1, 0, 1);
+setspace(0x61000);
+setuserbin(0xE1000, 0xE00000, ui.bin, 0); #起始地址要与ui.xm同步
+setunpack(unpack.bin);
+setpkgarea(0xEE1000, 0xAF000);
+make(dcf_buf, header.bin, app.bin, res.bin, xcfg.bin, updater.bin);
+save(dcf_buf, app.dcf);

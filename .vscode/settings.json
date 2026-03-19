@@ -1,0 +1,14 @@
+{
+    "files.associations": {
+        "wt_hub_cbuf.h": "c",
+        "wt_bsp_cbuf.h": "c",
+        "wt_global_usage.h": "c",
+        "wt_app_uart.h": "c",
+        "wt_pic_list.h": "c",
+        "global.h": "c",
+        "app_uart_to_ble.h": "c",
+        "bsp_sble.h": "c",
+        "wt_project_cfg.h": "c"
+    },
+    "C_Cpp.errorSquiggles": "disabled"
+}
