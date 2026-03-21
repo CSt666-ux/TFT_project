@@ -8,6 +8,7 @@
 #include "wt_hub_tmr.h"
 #include "wt_hub_music.h"
 #include "analyze_pro.h"
+#include "func.h"
 #define APP_UART_LOG_EN     0
 #if APP_UART_LOG_EN
 #define APP_UART_LOG(x,...)      printf("[WT_APP_UART]"x"\n",##__VA_ARGS__)
@@ -55,6 +56,9 @@ u8 uart_trans_backpack_buf[16];
 u8 uart_trans_ble_to_tx_buf[550];
 #define UPDATE_TIME_OUT 5000//2000 //超时时间单位ms，最大255
 
+
+// extern
+//extern compo_form_t* func_wt_form_create(void);
 
 ///---------------------------callback-----------------------------
 AT(.com_text.wt_uart_cb)
@@ -1175,20 +1179,23 @@ void wt_app_uart_scan(void)
         printf("pwrkey press\n");
         if (!pwrkey_was_pressed) {
             pwrkey_was_pressed = true;
-            pwrkey_press_time = 0;
+         
         }
 
     } else {
         if (pwrkey_was_pressed) {
-            
-            printf("pwrkey key_change_pic\n");
-            key_flag = 1;
 
-                key_change_pic();  // 切换图
+            printf("pwrkey key_change_pic\n");
+            //key_flag = 1;
+            GPIOF |= BIT(1);
+
+            func_cb.frm_main = func_wt_form_create();  // 把窗体交给系统显示
+            os_gui_draw();  // 强制刷新屏幕
+            //key_change_pic();  // 切换图
             pwrkey_was_pressed = false;
 
         }
-    }  
+    }
 
 
     hub_music_end_play();

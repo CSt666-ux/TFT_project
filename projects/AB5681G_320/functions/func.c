@@ -24,6 +24,7 @@ extern void func_idle(void);
 extern void func_ota_ui(void);
 extern void func_adc_pwm_demo(void);
 extern void func_picture_demo(void);//xwx
+
 //extern void func_wt_demo(void);//xwx
 
 
@@ -34,6 +35,7 @@ extern void func_picture_demo(void);//xwx
 //compo_form_t *func_charge_form_create(void);
 compo_form_t * func_adc_pwm_demo_form_create(void);
 compo_form_t * func_picture_form_create(void);//xwx
+extern compo_form_t* func_wt_form_create(void);
 //compo_form_t * func_wt_form_create(void);//xwx
 
 func_cb_t func_cb AT(.buf.func_cb);

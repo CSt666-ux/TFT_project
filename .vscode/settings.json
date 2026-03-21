@@ -8,7 +8,8 @@
         "global.h": "c",
         "app_uart_to_ble.h": "c",
         "bsp_sble.h": "c",
-        "wt_project_cfg.h": "c"
+        "wt_project_cfg.h": "c",
+        "func.h": "c"
     },
     "C_Cpp.errorSquiggles": "disabled"
 }

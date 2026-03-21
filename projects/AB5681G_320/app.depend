@@ -29831,7 +29831,7 @@
 
 1757301531 d:\app\code_block\project\tft\标准品\wt250818_c0_ble_d1.00\projects\ab5681g_320\xcfg.h
 
-1773912985 d:\app\code_block\project\tft\标准品\wt250818_c0_ble_d1.00\projects\ab5681g_320\config.h
+1774059786 d:\app\code_block\project\tft\标准品\wt250818_c0_ble_d1.00\projects\ab5681g_320\config.h
 	"config_define.h"
 	"config_extra.h"
 
@@ -30210,7 +30210,7 @@
 
 1757301531 d:\app\code_block\project\tft\标准品\wt250818_c0_ble_d1.00\projects\ab5681g_320\res.h
 
-1757406344 d:\app\code_block\project\tft\标准品\wt250818_c0_ble_d1.00\projects\ab5681g_320\ui.h
+1774059681 d:\app\code_block\project\tft\标准品\wt250818_c0_ble_d1.00\projects\ab5681g_320\ui.h
 
 1757301530 source:d:\app\code_block\project\tft\标准品\wt250818_c0_ble_d1.00\platform\bsp\bsp_app\ab_command\app_data.c
 	"include.h"
@@ -30905,7 +30905,7 @@
 	"func.h"
 	"func_bt.h"
 
-1757301531 source:d:\app\code_block\project\tft\标准品\wt250818_c0_ble_d1.00\projects\ab5681g_320\functions\func.c
+1773992544 source:d:\app\code_block\project\tft\标准品\wt250818_c0_ble_d1.00\projects\ab5681g_320\functions\func.c
 	"include.h"
 
 1757301531 source:d:\app\code_block\project\tft\标准品\wt250818_c0_ble_d1.00\projects\ab5681g_320\functions\func_adc_pwm_demo.c
@@ -31115,7 +31115,7 @@
 1757301531 source:d:\app\code_block\project\tft\标准品\wt250818_c0_ble_d1.00\projects\ab5681g_320\wt\wt_pic_list.c
 	"wt_pic_list.h"
 
-1773911983 source:d:\app\code_block\project\tft\标准品\wt250818_c0_ble_d1.00\projects\ab5681g_320\wt\wt_app\wt_app_uart.c
+1774004248 source:d:\app\code_block\project\tft\标准品\wt250818_c0_ble_d1.00\projects\ab5681g_320\wt\wt_app\wt_app_uart.c
 	"wt_app_uart.h"
 	"wt_hub_cbuf.h"
 	"wt_hub_uart.h"
@@ -31126,4 +31126,5 @@
 	"wt_hub_tmr.h"
 	"wt_hub_music.h"
 	"analyze_pro.h"
+	"func.h"
 
