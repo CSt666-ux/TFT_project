@@ -14,6 +14,7 @@ void tft_set_window(u16 x0, u16 y0, u16 x1, u16 y1);
 
 void tft_320_st77916_init(void);
 void st77916v_display_point(uint16_t x1, uint16_t y1, uint16_t color);
+void RM67162_display_point(uint16_t x1, uint16_t y1, uint16_t color);
 void tft_360_gc9c01_init(void);
 void oled_466_icna3310b_init(void);
 uint32_t tft_read_id(void);
@@ -21,6 +22,7 @@ uint32_t tft_read_id(void);
 void tft_240_jd9853_init(void);
 void tft_240_st7789_init(void);
 void tft_240_st7789w3_init(void);
+void tft_536_RM67162_init(void);
 void tft_spi_init(void);
 
 void tft_init(void);

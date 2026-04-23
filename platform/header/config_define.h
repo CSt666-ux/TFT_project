@@ -39,6 +39,7 @@
 #define GUI_OLED_410_ST7801N_Q          (DISPLAY_TFT | 0x08)
 #define GUI_TFT_JD9855                  (DISPLAY_TFT | 0x09)
 #define GUI_TFT_SPI                     (DISPLAY_TFT | 0x10)                    //spi通用接口
+#define GUI_TFT_RM67162                 (DISPLAY_TFT | 0x11)
 
 //当使用通用接口时
 #define SPI_DRIVER_NO                  0                                        //无QSPI显示驱动

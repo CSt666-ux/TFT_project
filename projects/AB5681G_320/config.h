@@ -30,9 +30,9 @@
 #define CHIP_PACKAGE_QFN40              (CHIP_PACKAGE_SELECT <= CHIP_5681G)
 
 #if CHIP_PACKAGE_QFN40
-#define GUI_SELECT                      GUI_TFT_JD9855//GUI_TFT_320_ST77916//GUI_TFT_JD9855//GUI_OLED_410_ST7801N_Q//GUI_OLED_466_ICNA3310B //GUI Display Select
+#define GUI_SELECT                      GUI_TFT_RM67162//GUI_TFT_320_ST77916//GUI_TFT_JD9855//GUI_OLED_410_ST7801N_Q//GUI_OLED_466_ICNA3310B //GUI Display Select
 #define CTP_SELECT                      CTP_CST8X               //CTP Select
-#define GUI_MODE_SELECT                 MODE_QSPI//MODE_4WIRE_8BIT//MODE_QSPI         		//屏幕接口选择
+#define GUI_MODE_SELECT                 MODE_4WIRE_8BIT//MODE_4WIRE_8BIT//MODE_QSPI         		//屏幕接口选择
 #else
 #define GUI_SELECT                      GUI_OLED_466_ICNA3310B//GUI_OLED_410_ST7801N_Q//GUI_OLED_466_ICNA3310B     //GUI Display Select   DSPI
 #define CTP_SELECT                      CTP_CST8X               //CTP Select

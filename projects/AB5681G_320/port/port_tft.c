@@ -17,12 +17,31 @@ void port_tft_init(void)
     GPIOAFEN |= BIT(2);                         // D0
     GPIOADE  |= BIT(2);
     GPIOADIR |= BIT(2);
-
     DC_ENABLE();
+
 #else
     GPIOAFEN |= (BIT(2)|BIT(3)|BIT(1)|BIT(0));  // D0/D1/D2/D3
     GPIOADE  |= (BIT(2)|BIT(3)|BIT(1)|BIT(0));
     GPIOADIR |= (BIT(2)|BIT(3)|BIT(1)|BIT(0));
+#endif
+
+#if (GUI_SELECT == GUI_TFT_RM67162)
+    // D1_PowerEN (PA3) 配成普通IO输出
+    GPIOAFEN &= ~BIT(3);
+    GPIOADE  |= BIT(3);
+    GPIOASET  = BIT(3);
+    GPIOADIR &= ~BIT(3);
+    // D2_PowerSW (PA1) 配成普通IO输出
+    GPIOAFEN &= ~BIT(1);
+    GPIOADE  |= BIT(1);
+    GPIOASET  = BIT(1);
+    GPIOADIR &= ~BIT(1);
+    // res (PB1) 配成普通IO输出
+    GPIOBFEN &= ~BIT(1);                            //RESET
+    GPIOBDE  |= BIT(1);
+    GPIOBSET = BIT(1);
+    GPIOBDIR &= ~BIT(1);
+    GPIOBCLR = BIT(1);
 #endif
 
     FUNCMCON2 = BIT(28);
@@ -38,14 +57,16 @@ void port_tft_reset(void)
 //    delay_ms(10);
 //    GPIOASET = BIT(7);
 //    delay_ms(10);
-    GPIOBFEN &= ~BIT(1);                            //RESET
-    GPIOBDE  |= BIT(1);
-    GPIOBSET = BIT(1);
-    GPIOBDIR &= ~BIT(1);
-    GPIOBCLR = BIT(1);
-    delay_ms(10);
-    GPIOBSET = BIT(1);
-    delay_ms(10);
+
+
+    // GPIOBFEN &= ~BIT(1);                            //RESET
+    // GPIOBDE  |= BIT(1);
+    // GPIOBSET = BIT(1);
+    // GPIOBDIR &= ~BIT(1);
+    // GPIOBCLR = BIT(1);
+    // delay_ms(10);
+    // GPIOBSET = BIT(1);
+    // delay_ms(10);
 }
 
 void port_tft_exit(void)

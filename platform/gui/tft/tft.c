@@ -240,12 +240,15 @@ void tft_init(void)
 
     port_tft_reset();
 
-    //DE
+
+
 #if (GUI_SELECT == GUI_TFT_240_ST7789)
     DESPICON = BIT(27) | BIT(9) | BIT(7) | BIT(0);                                  //[28:27]IN RGB565, [9]MultiBit, [7]IE, [3:2]1BIT, [0]EN
 
 #elif (GUI_SELECT == GUI_TFT_JD9853)
-    DESPICON = BIT(27) | BIT(9) | BIT(7) | BIT(0);                                  //[28:27]IN RGB565, [9]MultiBit, [7]IE, [3:2]1BIT, [0]EN
+    DESPICON = BIT(27) | BIT(9) | BIT(7) | BIT(0);
+#elif (GUI_SELECT == GUI_TFT_RM67162)
+    DESPICON = BIT(27) | BIT(9) | BIT(7) | BIT(0);                                   //[28:27]IN RGB565, [9]MultiBit, [7]IE, [3:2]1BIT, [0]EN
 #elif (GUI_SELECT == GUI_TFT_SPI)
 
     DESPICON = BIT(27) | BIT(7) | BIT(0);                                           //[28:27]IN RGB565, [7]IE, [3:2]1BIT in, 1BIT out, [0]EN
@@ -262,7 +265,8 @@ void tft_init(void)
 
     DESPIBAUD = 15;      //读ID建议在20M以内
     TRACE("TFT ID: 0x%x\n", tft_read_id());
-    DESPIBAUD = sys_cb.despi_baud;
+    // DESPIBAUD = sys_cb.despi_baud;
+    DESPIBAUD = 15;
 
 #if (GUI_SELECT == GUI_TFT_320_ST77916)
     tft_320_st77916_init();
@@ -301,6 +305,14 @@ void tft_init(void)
     GPIOFDE  |= BIT(1);
     GPIOFDIR &= ~BIT(1);
     GPIOF &= ~BIT(1);
+#elif (GUI_SELECT == GUI_TFT_RM67162)
+    tft_536_RM67162_init();
+    GPIOFPD &= ~BIT(1);
+    GPIOFPU &= ~BIT(1);
+    GPIOFFEN &= ~BIT(1);
+    GPIOFDE  |= BIT(1);
+    GPIOFDIR &= ~BIT(1);
+    GPIOF &= ~BIT(1);
 #elif (GUI_SELECT == GUI_TFT_SPI)
     tft_spi_init();
 #else
@@ -309,7 +321,11 @@ void tft_init(void)
 
 
 
-    tft_set_window(0, 0, GUI_SCREEN_WIDTH - 1, GUI_SCREEN_HEIGHT - 1);
+    // tft_set_window(0, 0, GUI_SCREEN_WIDTH - 1, GUI_SCREEN_HEIGHT - 1);
+
+#if (GUI_SELECT == GUI_TFT_RM67162)
+    RM67162_display_point(GUI_SCREEN_WIDTH, GUI_SCREEN_HEIGHT, COLOR_RED);
+#endif
 
     sys_cb.tft_bglight_kick = true; //延时打开背光
 #if (GUI_SELECT == GUI_OLED_466_ICNA3310B)

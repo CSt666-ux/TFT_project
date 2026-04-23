@@ -6,9 +6,9 @@
 #define PORT_TFT_INT_VECTOR     PORT_INT1_VECTOR
 
 //RST
-#define PORT_TFT_RST            IO_PB7
-#define PORT_TFT_RST_H()        GPIOBSET = BIT(7);
-#define PORT_TFT_RST_L()        GPIOBCLR = BIT(7);
+#define PORT_TFT_RST            IO_PB1
+#define PORT_TFT_RST_H()        GPIOBSET = BIT(1);
+#define PORT_TFT_RST_L()        GPIOBCLR = BIT(1);
 
 //CS
 #define TFT_SPI_CS_EN()         GPIOACLR = BIT(5);
@@ -28,6 +28,18 @@
 //RS
 #define TFT_SPI_DATA_EN()       GPIOASET = BIT(7);
 #define TFT_SPI_CMD_EN()        GPIOACLR = BIT(7);
+
+#if (GUI_SELECT == GUI_TFT_RM67162)
+//EN --D1 (PA3)
+#define TFT_EN_H()       {GPIOA |= BIT(3);}
+#define TFT_EN_L()       {GPIOA &= ~BIT(3);}
+
+//SW --D2 (PA1)
+#define TFT_SW_H()       {GPIOA |= BIT(1);}
+#define TFT_SW_L()       {GPIOA &= ~BIT(1);}
+
+#endif
+
 
 #if (GUI_MODE_SELECT == MODE_4WIRE_8BIT)
 #define   DC_ENABLE()           {GPIOAFEN &= ~BIT(7); GPIOADE |=  BIT(7);GPIOASET = BIT(7); GPIOADIR &= ~BIT(7);} // DC脚 设置输出

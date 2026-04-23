@@ -76,6 +76,12 @@
     #define GUI_SCREEN_HEIGHT               240
     #define GUI_SCREEN_OFS_X                0
     #define GUI_SCREEN_OFS_Y                0
+#elif (GUI_SELECT == GUI_TFT_RM67162)
+    #define GUI_SCREEN_WIDTH                240
+    #define GUI_SCREEN_HEIGHT               536
+    #define GUI_SCREEN_OFS_X                0
+    #define GUI_SCREEN_OFS_Y                0
+
 #else
     #define GUI_SCREEN_WIDTH                0
     #define GUI_SCREEN_HEIGHT               0

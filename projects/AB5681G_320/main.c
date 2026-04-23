@@ -13,12 +13,18 @@ const u8 tbl_despi_clk1[] = {
     [SYS_192M] = 3,         //48M
 };
 const u8 tbl_despi_clk2[] = {
-    [SYS_88M] = 2,          //29.3M
+    [SYS_88M] = 3,          //10M
     [SYS_132M] = 4,         //26.4M
     [SYS_144M] = 4,         //28.8M
     [SYS_176M] = 5,         //29.3M
     [SYS_192M] = 6,         //27.4M
 };
+
+    // [SYS_132M] = 4,         //26.4M
+    // [SYS_144M] = 4,         //28.8M
+    // [SYS_176M] = 5,         //29.3M
+    // [SYS_192M] = 6,         //27.4M
+
 
 //设置DESPI CLK接口
 void sys_set_despi_baud_hook(u32 sys_clk)

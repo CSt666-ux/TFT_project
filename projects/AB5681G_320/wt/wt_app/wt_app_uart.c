@@ -58,7 +58,7 @@ u8 uart_trans_ble_to_tx_buf[550];
 
 
 // extern
-//extern compo_form_t* func_wt_form_create(void);
+extern compo_form_t* func_wt_form_create(void);
 
 ///---------------------------callback-----------------------------
 AT(.com_text.wt_uart_cb)
